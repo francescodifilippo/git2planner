@@ -26,3 +26,4 @@ ruff==0.17.7
 types-PyYAML==6.0.12.20261206
 types-requests==2.33.0.20261030
 typing-extensions==4.16.0
+trove-classifiers==2026.9.21.13
