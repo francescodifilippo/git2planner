@@ -44,12 +44,16 @@ jobs:
 
   package:
     runs-on: ubuntu-24.04
+    env:
+      PIP_CONSTRAINT: ${{ github.workspace }}/constraints-release.txt
+      PIP_BUILD_CONSTRAINT: ${{ github.workspace }}/constraints-release.txt
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-      - run: pip install build
+      - run: pip install -e ".[dev]" build
+      - run: ruff check . && mypy && pytest -q
       - run: python -m build
       - run: pip install dist/*.whl && git2planner --version
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
