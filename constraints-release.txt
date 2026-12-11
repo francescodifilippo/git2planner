@@ -1,3 +1,5 @@
+# Validated release environment: CPython 3.12 on Ubuntu and Docker.
+# Runtime/build/development version constraints; not a hash lock.
 build==1.6.1
 hatchling==1.33.0
 packaging==26.4
@@ -10,3 +12,17 @@ idna==3.22
 PyYAML==6.0.4
 requests==2.34.2
 urllib3==2.8.0
+ast-serialize==0.13.1
+coverage==7.18.0
+iniconfig==2.3.1
+librt==0.17.0
+mypy==2.4.1
+mypy-extensions==1.2.0
+pygments==2.21.0
+pytest==9.2.0
+pytest-cov==7.1.0
+responses==0.26.3
+ruff==0.17.7
+types-PyYAML==6.0.12.20261206
+types-requests==2.33.0.20261030
+typing-extensions==4.16.0
