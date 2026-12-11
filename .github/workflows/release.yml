@@ -18,6 +18,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    env:
+      PIP_CONSTRAINT: ${{ github.workspace }}/constraints-release.txt
+      PIP_BUILD_CONSTRAINT: ${{ github.workspace }}/constraints-release.txt
     outputs:
       tag: ${{ steps.version.outputs.tag }}
     steps:
@@ -38,9 +41,6 @@ jobs:
           fi
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
       - run: python -m build
-        env:
-          PIP_CONSTRAINT: ${{ github.workspace }}/constraints-release.txt
-          PIP_BUILD_CONSTRAINT: ${{ github.workspace }}/constraints-release.txt
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: dist
