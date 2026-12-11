@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev]" build
+      - run: pip install -c constraints-release.txt -e ".[dev]" build
       - run: ruff check . && mypy && pytest -q
       - name: Determine the release tag
         id: version
@@ -38,6 +38,9 @@ jobs:
           fi
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
       - run: python -m build
+        env:
+          PIP_CONSTRAINT: ${{ github.workspace }}/constraints-release.txt
+          PIP_BUILD_CONSTRAINT: ${{ github.workspace }}/constraints-release.txt
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: dist
